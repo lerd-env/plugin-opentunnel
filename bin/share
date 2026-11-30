@@ -1,0 +1,46 @@
+#!/bin/sh
+# Shares a lerd site over OpenTunnel. opentunnel keeps its routes in a
+# background service of its own and `route add` returns at once, so this
+# stays in the foreground for lerd and takes the route down when stopped.
+set -u
+state="$LERD_PLUGIN_DATA/$LERD_SITE.route"
+
+# A share lerd could not stop, because lerd itself was killed, left its route.
+if [ -s "$state" ]; then
+	opentunnel route remove "$(cat "$state")" >/dev/null 2>&1
+	rm -f "$state"
+fi
+
+# A readable route name, with {site} standing for the site's name, so each
+# site keeps its own URL; without one opentunnel picks an unguessable name.
+set -- route add "127.0.0.1:$LERD_PORT"
+route_name=$(printf '%s' "${LERD_OPTION_ROUTE_NAME:-}" | sed "s/{site}/$LERD_SITE/g")
+[ -n "$route_name" ] && set -- "$@" --name "$route_name"
+
+if ! out=$(opentunnel "$@" 2>&1); then
+	printf '%s\n' "$out" >&2
+	exit 1
+fi
+printf '%s\n' "$out"
+name=$(printf '%s\n' "$out" | sed -n 's/^Added route \([^ ]*\) .*/\1/p' | head -n 1)
+url=$(printf '%s\n' "$out" | grep -o 'https://[^[:space:]]*' | head -n 1)
+if [ -z "$name" ] || [ -z "$url" ]; then
+	# Without a name the route could never be removed, so take nothing on.
+	[ -n "$name" ] && opentunnel route remove "$name" >/dev/null 2>&1
+	echo "opentunnel did not report the route it added and its URL" >&2
+	exit 1
+fi
+printf '%s\n' "$name" >"$state"
+
+stop() {
+	opentunnel route remove "$name" >/dev/null 2>&1
+	rm -f "$state"
+	exit 0
+}
+trap stop TERM INT HUP
+
+printf '{"url":"%s"}\n' "$url"
+while :; do
+	sleep 3600 &
+	wait $!
+done
