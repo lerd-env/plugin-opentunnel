@@ -39,7 +39,7 @@ stop() {
 }
 trap stop TERM INT HUP
 
-printf '{"url":"%s"}\n' "$url"
+printf '{"lerd_url":"%s"}\n' "$url"
 while :; do
 	sleep 3600 &
 	wait $!
