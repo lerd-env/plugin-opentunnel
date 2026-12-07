@@ -4,7 +4,7 @@ lerd: ">=2.0"
 version: 0.1.1
 description: Share sites over OpenTunnel, end-to-end encrypted public URLs the relay cannot read
 platforms: [linux, macos]
-screenshots: [docs/menu.png, docs/settings.png]
+screenshots: [docs/hero.png, docs/menu.png, docs/settings.png]
 
 share_tools:
   - name: tunnel
