@@ -1,19 +1,20 @@
 api_version: 1
 name: opentunnel
-lerd: ">=1.41"
-version: 0.1.0
+lerd: ">=2.0"
+version: 0.1.1
 description: Share sites over OpenTunnel, end-to-end encrypted public URLs the relay cannot read
 platforms: [linux, macos]
-screenshots: [docs/menu.png, docs/settings.png]
+screenshots: [docs/hero.png, docs/menu.png, docs/settings.png]
 
 share_tools:
   - name: tunnel
     label: OpenTunnel
     run: bin/share
+    binary: opentunnel
+    install_url: https://opentunnel.xyz
     options:
       - key: route_name
         label: Route name
         type: text
         description: "A readable name for the URL, like shop. Leave empty for a random one, which nobody can guess. {site} stands for the site's name."
 
-requires: [opentunnel]

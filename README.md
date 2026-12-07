@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Lerd plugin](https://img.shields.io/badge/lerd-plugin-ff2d20)](https://plugins.lerd.sh)
-[![Lerd 1.41+](https://img.shields.io/badge/lerd-1.41%2B-ff2d20)](https://lerd.sh)
+[![Lerd 2.0+](https://img.shields.io/badge/lerd-2.0%2B-ff2d20)](https://lerd.sh)
 [![Reddit](https://img.shields.io/badge/Reddit-r%2Flerd-ff2d20?logo=reddit)](https://reddit.com/r/lerd)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/5JK54s7xCC)
 
@@ -62,7 +62,7 @@ It reads the port, site name and domain Lerd hands it, and the route name you se
 
 ## Requirements
 
-- Lerd 1.41 or newer, on Linux or macOS
+- Lerd 2.0 or newer, on Linux or macOS
 - The [OpenTunnel CLI](https://github.com/anomalyco/opentunnel), with `opentunnel up` run once
 
 ## Development
